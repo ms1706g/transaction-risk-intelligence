@@ -6,7 +6,7 @@ An alert is a review signal, not proof of financial crime. PaySim labels are syn
 
 ## Project status
 
-Milestones 1–8 are implemented and documented. The full 6,362,620-row dataset is loaded in BigQuery Sandbox; quality checks and all ten analysis queries pass. Frozen rules were evaluated on the untouched test period. Milestone 7 has a Tableau-ready data package and build guide; the Tableau workbook still needs to be built and published. See the [milestone guides](docs/), [Milestone 8 test report](docs/milestone-8.md) and [Tableau handoff](dashboards/tableau/README.md).
+Milestones 1–8 are implemented and documented. The full 6,362,620-row dataset is loaded in BigQuery Sandbox; quality checks and all ten analysis queries pass. Frozen rules were evaluated on the untouched test period. Tableau Public includes a published executive transaction volume dashboard. See the [milestone guides](docs/), [Milestone 8 test report](docs/milestone-8.md), [Tableau workbook](https://public.tableau.com/app/profile/manan.shiva/viz/Book1_17981391346270/Dashboard1) and [Tableau handoff](dashboards/tableau/README.md).
 
 ## Business question and objectives
 
@@ -79,7 +79,7 @@ An appropriate project recommendation is to treat amount alerts as one triage si
 
 ## Tableau package
 
-Aggregated CSVs are in [`dashboards/tableau/data/`](dashboards/tableau/data/). They include full-data KPIs, type and amount patterns, time trends, balance diagnostics, anonymous activity bands and test strategy results. No account identifiers are included. The [Tableau guide](dashboards/tableau/README.md) defines four dashboards, calculated fields, filters, tooltips and publishing steps. Tableau was not available in this workspace, so the workbook has not been published.
+Aggregated CSVs are in [`dashboards/tableau/data/`](dashboards/tableau/data/). They include full-data KPIs, type and amount patterns, time trends, balance diagnostics, anonymous activity bands and test strategy results. No account identifiers are included. The [Tableau guide](dashboards/tableau/README.md) defines the planned dashboard suite, calculated fields, filters and tooltips. The current [published Tableau Public workbook](https://public.tableau.com/app/profile/manan.shiva/viz/Book1_17981391346270/Dashboard1) contains the executive transaction volume view.
 
 ## Setup and execution
 
