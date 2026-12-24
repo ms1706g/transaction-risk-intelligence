@@ -1,148 +1,157 @@
 # Transaction Risk Intelligence
 
-An educational financial crime analytics project built on PaySim, a synthetic mobile-money simulator. It combines chunked data validation, PySpark feature engineering, BigQuery SQL, explainable alert rules, chronological evaluation and Tableau-ready aggregate exports.
+An end-to-end analytics project exploring how explainable transaction rules can help prioritize reviews in a synthetic mobile-money dataset. The project follows PaySim data from validation and feature engineering through SQL analysis, chronological rule evaluation, and a published Tableau overview.
 
-An alert is a review signal, not proof of financial crime. PaySim labels are synthetic and do not establish real-world detection performance.
+> **Important:** PaySim is a simulator. Its labels are synthetic and do not establish that a transaction is real fraud. An alert is a prompt for review, not a conclusion.
 
-## Project status
+## Start here
 
-Milestones 1–8 are implemented and documented. The full 6,362,620-row dataset is loaded in BigQuery Sandbox; quality checks and all ten analysis queries pass. Frozen rules were evaluated on the untouched test period. Tableau Public includes a published executive transaction volume dashboard. See the [milestone guides](docs/), [Milestone 8 test report](docs/milestone-8.md), [Tableau workbook](https://public.tableau.com/app/profile/manan.shiva/viz/Book1_17981391346270/Dashboard1) and [Tableau handoff](dashboards/tableau/README.md).
+- [Published Tableau overview](https://public.tableau.com/app/profile/manan.shiva/viz/Book1_17981391346270/FraudTransactionRiskOverview)
+- [Milestone guides](docs/)
+- [Tableau data and build guide](dashboards/tableau/README.md)
+- [Data quality report](reports/data_quality_report.md)
+- [Milestone 8: tests and repository notes](docs/milestone-8.md)
+- [GitHub repository](https://github.com/ms1706g/transaction-risk-intelligence)
 
-## Business question and objectives
+The Tableau workbook currently publishes one overview dashboard. The repository also contains aggregate exports and a guide for the broader dashboard suite; that full suite is not yet represented in the published workbook.
 
-How do explainable transaction alert rules trade off synthetic fraud labels detected against legitimate transactions sent for review?
+## The question
 
-- Validate the source schema, values, duplicates and balance arithmetic.
-- Engineer prior-activity features using only earlier simulated hours.
-- Use BigQuery Standard SQL to describe amount, type, activity, balance and time patterns.
-- Select thresholds with chronological training and validation periods.
-- Compare test-set confusion counts, precision, recall, F1, false-positive rate and alert workload.
-- Prepare identifier-free aggregate outputs for Tableau.
+How do explainable alert rules trade off synthetic fraud labels caught against transactions that would need review?
 
-## Architecture
+This project validates the source data, summarizes transaction patterns, builds features from prior activity, and compares rules on a later test period. It keeps the alert workload and missed labels visible so the results are not reduced to a single score.
+
+## What’s included
+
+- Chunked validation for schema, values, duplicates, labels, and balance diagnostics
+- PySpark processing and strictly prior activity features
+- BigQuery tables, a normalized view, and ten analytical SQL queries
+- Explainable amount, frequency, behavior, and combined rules
+- Chronological threshold selection and held-out test evaluation
+- Identifier-free aggregate CSV exports for Tableau
+- A published Tableau overview and milestone-by-milestone project notes
+
+## Pipeline at a glance
 
 ```text
 PaySim CSV
-   ├── chunked validation ──> clean and quarantined CSVs + quality report
-   └── PySpark DataFrames ──> typed Parquet + prior-activity features
-                                  ├── BigQuery raw table + normalized view
-                                  │      └── ten analytical SQL outputs
-                                  └── training/validation threshold selection
-                                         └── frozen test evaluation
-                                                └── aggregate Tableau CSVs
+   ├── Python/Pandas validation ──> quality report and quarantined rows
+   └── PySpark feature processing ─> typed Parquet and prior activity features
+                                      ├── BigQuery ─> ten descriptive analyses
+                                      └── Python rules ─> frozen thresholds
+                                                           └── test evaluation
+                                                                └── Tableau exports
 ```
 
-Python and Pandas validate the source in chunks. PySpark reads the CSV directly, computes strictly prior 24-step and all-history features, and writes Parquet. BigQuery stores the Parquet parts and runs the SQL analyses. Python selects thresholds on steps 1–520 and 521–594, then evaluates those frozen rules on steps 595 onward.
+The rules use a chronological split: training on steps 1–520, validation on 521–594, and final testing on step 595 onward. Test labels are used to measure the frozen rules, not to choose their thresholds.
 
-## Dataset and limits
+## Dataset and data quality
 
-The project uses version 2 of the [PaySim Kaggle distribution](https://www.kaggle.com/datasets/ealaxi/paysim1). The [original simulator paper](https://www.msc-les.org/proceedings/emss/2016/EMSS2016_249.pdf) describes its synthetic transaction patterns. The source has 6,362,620 transactions, 11 fields, 8,213 `isFraud` labels and steps 1–743. The validated source has no invalid rows, exact duplicate rows or empty fields.
+The project uses version 2 of the [PaySim dataset](https://www.kaggle.com/datasets/ealaxi/paysim1), a synthetic mobile-money transaction simulator. It contains 6,362,620 transactions across 11 fields and simulated steps 1–743. There are 8,213 synthetic `isFraud` labels. The validation run found no invalid rows, blank fields, or exact duplicate rows.
 
-PaySim does not provide confirmed real-world investigations or reliable merchant identities. `nameDest` is not treated as a merchant identifier. Balance movements are inconsistent: 3,779,503 origin rows differ from the assumed balance equation; 628,237 of 2,770,409 checked destination rows differ. Balances are diagnostic and excluded from the initial scoring rules. See [data documentation](data/README.md) and the [quality report](reports/data_quality_report.md).
+The checks also found many balance movements that do not match the assumed equations: 3,779,503 origin rows and 628,237 of 2,770,409 checked destination rows. These are diagnostic mismatches, not confirmed data errors. Balance fields are excluded from the initial scoring rules.
 
-## Technology
+The dataset does not provide confirmed real-world investigations or reliable merchant identities. In particular, `nameDest` is not treated as a merchant identifier. More detail is in the [data notes](data/README.md) and [quality report](reports/data_quality_report.md).
 
-- Python 3.12, Pandas, PyArrow and PySpark 4
-- BigQuery Sandbox and Standard SQL
-- NumPy for threshold application and confusion metrics
-- SQLGlot for local SQL parsing and column validation
-- pytest for validation, rule, SQL and Spark feature checks
-- Tableau Public handoff with aggregated CSVs
+## Findings
 
-## Implemented pipeline
+- `CASH_OUT` accounts for 35.2% of transactions and 50.1% of synthetic labels. `TRANSFER` accounts for 8.4% of transactions and 49.9% of labels. Their label rates are 0.184% and 0.769%, respectively.
+- Transactions above 1 million dataset units make up 2.1% of volume and 32.9% of labels, with a 2.07% label rate.
+- On the held-out test period, the frozen amount rule raised 1,127 alerts. It caught 401 of 1,654 labels, missed 1,253, and produced 726 false positives. Precision was 35.6%, recall 24.2%, and F1 28.8%.
 
-### Data validation
+These findings describe PaySim’s simulated labels and this project’s time split. They are not estimates of real-world performance. The amount rule may be useful as one triage signal, but its false positives and missed labels make it unsuitable as a standalone decision.
 
-`src/validation/profile_data.py` checks the exact header, numeric parsing, finite and nonnegative values, transaction types, binary labels and flags, blank identifiers, exact duplicates and balance diagnostics. It processes CSV chunks and writes invalid records to a quarantine file. Current result: 6,362,620 valid rows, zero invalid rows, zero exact duplicates and 8,213 labels.
+## How the project works
 
-### PySpark features
+### Validation and features
 
-`pyspark/transaction_processing.py` loads the CSV with an explicit schema and calculates the prior transaction count, amount and average over the preceding 24 steps, plus all-history count and amount-to-prior-average ratio. Same-step transactions are excluded from prior features. Full output consists of 16 origin-hash Parquet parts; the Spark summary matches the source profile.
+`src/validation/profile_data.py` reads the CSV in chunks and checks its header, numeric fields, allowed transaction types, labels and flags, identifiers, duplicates, and balance arithmetic. Invalid rows can be written to quarantine for review.
 
-### BigQuery
+`pyspark/transaction_processing.py` reads the data with an explicit schema and computes activity from earlier simulated steps. Same-step transactions share the same prior history because their ordering is unknown. The full run produced 16 origin-hash Parquet parts, with summary counts matching the source profile.
 
-The `risk_analytics` dataset contains `transactions_raw` and a normalized `transactions` view. Ten standalone SQL files answer the questions documented in [Milestone 4](docs/milestone-4.md). The full table has 6,362,620 rows and 8,213 labels; the quality query found zero invalid labels, flags, amounts or missing identifiers. Query exports are in `reports/bigquery/`.
+### BigQuery analysis
 
-### Explainable rules and evaluation
+The BigQuery `risk_analytics` dataset contains a raw table and a normalized view. Ten standalone queries examine transaction types, amount bands, account activity, balances, and simulated time. The query exports are in [`reports/bigquery/`](reports/bigquery/), and the query descriptions are in [Milestone 4](docs/milestone-4.md).
 
-Strategy A flags amounts at or above a training percentile. Strategy B uses prior 24-step frequency; Strategy C uses amount relative to prior origin activity; Strategy D combines the signals. Threshold selection uses training distributions and validation labels, with an illustrative 1% validation review cap. No transaction type, label, simulator flag or post-transaction balance is used as a predictive signal.
+### Rules and evaluation
 
-The split is chronological: train steps 1–520, validation 521–594 and test 595 onward. On the 123,580-row test period, the frozen amount threshold of 1,620,119.14 flagged 1,127 transactions, caught 401 of 1,654 labels and missed 1,253. It had 726 false positives, 35.6% precision, 24.2% recall, 28.8% F1 and a 0.60% false-positive rate. Frequency and behaviour selected no alerts; the combined rule matched the amount rule. The existing simulator flag caught 8 labels with no false positives, for 0.48% recall. See [Milestone 5](docs/milestone-5.md) and [Milestone 6](docs/milestone-6.md).
+The project compares four explainable strategies: amount, prior frequency, amount relative to prior activity, and a combined signal. Thresholds are selected using training distributions and validation labels under an illustrative 1% validation review cap. That cap is a project scenario, not a known operational capacity.
 
-## Evidence-backed findings
+The rules do not use transaction type, synthetic labels, the existing simulator flag, or post-transaction balances as predictive inputs. The existing simulator flag is included only as a comparison. See [Milestone 5](docs/milestone-5.md) for selection and [Milestone 6](docs/milestone-6.md) for test results and sensitivity analysis.
 
-1. `CASH_OUT` is 35.2% of volume and 50.1% of labels; `TRANSFER` is 8.4% of volume and 49.9% of labels. Their within-type label rates are 0.184% and 0.769%, respectively.
-2. Transactions above 1 million are 2.1% of volume and 32.9% of labels. Their label rate is 2.07%; high amount is a useful concentration signal in this synthetic dataset, not a fraud determination.
-3. The frozen amount rule’s 1,127 test alerts included 726 transactions not labelled fraudulent. It caught 24.2% of test labels and missed 1,253, showing the review workload and recall trade-off.
+## Tableau
 
-An appropriate project recommendation is to treat amount alerts as one triage signal and retain human review; the observed false-positive workload and missed labels make this rule unsuitable as a standalone decision. Any real use would require independently validated, appropriately governed data and a review-capacity decision.
+The [published overview](https://public.tableau.com/app/profile/manan.shiva/viz/Book1_17981391346270/FraudTransactionRiskOverview) shows full-dataset transaction volume, label rate by transaction type, daily transaction trend, and strategy test results. The strategy table includes alert counts alongside F1 and precision.
 
-## Tableau package
+Aggregated, identifier-free CSVs are in [`dashboards/tableau/data/`](dashboards/tableau/data/). The [Tableau guide](dashboards/tableau/README.md) describes the data sources and planned views. The published workbook currently contains the overview dashboard; the additional dashboard suite described in that guide remains future work.
 
-Aggregated CSVs are in [`dashboards/tableau/data/`](dashboards/tableau/data/). They include full-data KPIs, type and amount patterns, time trends, balance diagnostics, anonymous activity bands and test strategy results. No account identifiers are included. The [Tableau guide](dashboards/tableau/README.md) defines the planned dashboard suite, calculated fields, filters and tooltips. The current [published Tableau Public workbook](https://public.tableau.com/app/profile/manan.shiva/viz/Book1_17981391346270/Dashboard1) contains the executive transaction volume view.
+## Run it locally
 
-## Setup and execution
+### Requirements
 
-Use Python 3.12 and Java 21 for local Spark. Create an environment and install the project requirements:
+- Python 3.12
+- Java 21 for local Spark processing
+- Kaggle access to download PaySim
+- Google Cloud CLI and BigQuery Sandbox access for the cloud workflow
 
-~~~powershell
+Create and activate a virtual environment, then install dependencies:
+
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-~~~
+```
 
-The dataset download uses KaggleHub and may require Kaggle account access:
+Download the dataset with KaggleHub (account access may be required):
 
-~~~powershell
+```powershell
 python -m src.ingestion.download
-~~~
+```
 
-For processing commands, BigQuery setup and export steps, follow the [Milestone 2](docs/milestone-2.md), [Milestone 3](docs/milestone-3.md) and [Milestone 4](docs/milestone-4.md) guides. The verified full BigQuery table and current result exports already exist for this project.
+The milestone guides contain the commands and prerequisites for each stage: [Milestone 2](docs/milestone-2.md), [Milestone 3](docs/milestone-3.md), and [Milestone 4](docs/milestone-4.md). The full source data and Spark Parquet output are intentionally kept outside Git.
 
-Reproduce threshold selection and test evaluation with new output filenames because the checked-in report paths already exist:
+To rerun threshold selection and test evaluation, use new output filenames because the checked-in report files already exist:
 
-~~~powershell
+```powershell
 python -m src.risk_rules.thresholds --input 'D:\TransactionRiskIntelligence-Spark\parquet' --output reports/risk_thresholds_rerun.json --validation-csv reports/strategy_validation_rerun.csv
 python -m src.risk_rules.evaluate_test --input 'D:\TransactionRiskIntelligence-Spark\parquet' --test-output reports/strategy_test_rerun.csv --sensitivity-output reports/review_cap_sensitivity_rerun.csv --json-output reports/test_evaluation_rerun.json
 python scripts/build_tableau_exports.py
-~~~
+```
 
-The full BigQuery CLI workflow, table schema and query commands are in [Milestone 4](docs/milestone-4.md). Tableau data sources and dashboard construction steps are in the [Tableau guide](dashboards/tableau/README.md).
+The input path above is the location used for the completed local run; change it if your Parquet files are stored elsewhere.
 
-## Testing
+## Tests
 
-Run the local Python and SQL checks:
+Run the standard local test suite from the repository root:
 
-~~~powershell
-python -m pytest tests -q
-~~~
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
 
-Run the optional local Spark test using the Windows helper, which sets a short writable scratch path:
+The last verified run in this workspace passed **21 tests** and skipped **1 optional Spark test**. To include the Spark test, use the Windows helper in an environment that permits the local JVM socket:
 
-~~~powershell
+```powershell
 .\scripts\run-spark-windows.ps1 -RunTests -ScratchDirectory '.venv/tmp'
-~~~
+```
 
-Verified in this workspace: 22 passed, with one deprecation warning from Jupyter paths. The Spark test requires local JVM socket access; restricted sandboxes may need permission for the local Py4J connection.
+Milestone 8 records a full Spark-enabled run of 22 passing tests. A Jupyter path deprecation warning was reported in that run.
 
-## Repository structure
+## Project layout
 
-~~~text
-data/                 source-data instructions; raw and processed data are ignored
-dashboards/tableau/   aggregate CSVs, SQL, manifest and Tableau build guide
+```text
+data/                 dataset instructions; raw and processed files are ignored
+dashboards/tableau/   aggregate CSVs, export script inputs, and Tableau guide
 docs/                 architecture and milestone guides
 pyspark/              Spark feature pipeline
-reports/              quality, BigQuery, threshold and test results
-scripts/              BigQuery, Spark and Tableau export runners
-sql/                  schema, quality checks and ten analyses
-src/                  ingestion, validation and risk-rule modules
-tests/                Python, SQL and Spark tests
-~~~
+reports/              quality, BigQuery, threshold, and test outputs
+scripts/              BigQuery, Spark, and Tableau export helpers
+sql/                  schema, quality checks, and ten analysis queries
+src/                  ingestion, validation, and risk-rule modules
+tests/                Python, SQL, and Spark feature tests
+```
 
-Raw data, credentials and the virtual environment are excluded by `.gitignore`. No Git remote is configured in this workspace; pushing or publishing repository changes remains a separate user action.
+## Limitations
 
-## Limitations and next work
+PaySim is synthetic, and the labels are not verified cases of financial crime. Amounts are dataset units, steps represent simulated hours, and transaction order within a step is unknown. The 1% review cap is an assumption. Test-period results do not predict production performance. Any real-world use would need independently validated data, governance, and human review.
 
-PaySim is synthetic. Amount units are dataset units, step values represent simulated hours, and order within a step is unknown. The 1% review cap is a project assumption. Full-test rule performance is not production performance. The Tableau workbook still needs to be created and published; the broader project still needs final repository hosting and any later milestones in the project plan.
-
-AI tools assisted with development. The SQL, code, metrics and documented decisions are available for review and should be understood before presenting the project.
+The project’s code, queries, reports, and decisions are available for review. AI tools assisted with development; understand and verify the work before presenting or extending it.
