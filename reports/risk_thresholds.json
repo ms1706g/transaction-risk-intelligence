@@ -1,0 +1,149 @@
+{
+  "source": "D:\\TransactionRiskIntelligence-Spark\\parquet",
+  "split": {
+    "training_steps": [
+      1,
+      520
+    ],
+    "validation_steps": [
+      521,
+      594
+    ],
+    "test_steps": [
+      595,
+      null
+    ],
+    "training_rows": 6082007,
+    "validation_rows": 157033,
+    "test_labels_read": false
+  },
+  "selection": {
+    "rule": "Maximize validation recall subject to an illustrative review cap.",
+    "validation_review_budget_rate": 0.01,
+    "max_validation_alerts": 1570,
+    "tie_break": "Higher precision, then fewer alerts, then higher threshold.",
+    "amount_quantiles_from_training_only": [
+      99,
+      99.5,
+      99.9
+    ],
+    "ratio_quantiles_from_training_only": [
+      95,
+      99,
+      99.5
+    ],
+    "frequency_candidates": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      null
+    ]
+  },
+  "strategies": {
+    "amount": {
+      "threshold": 1620119.14,
+      "validation": {
+        "tp": 155,
+        "fp": 1249,
+        "tn": 155006,
+        "fn": 623,
+        "precision": 0.1103988603988604,
+        "recall": 0.19922879177377892,
+        "f1": 0.14207149404216315,
+        "false_positive_rate": 0.007993344212985184,
+        "alerts": 1404,
+        "rows": 157033
+      },
+      "candidates": [
+        1620119.14,
+        2436042.91,
+        9089850.37,
+        null
+      ]
+    },
+    "frequency": {
+      "threshold": null,
+      "validation": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 156255,
+        "fn": 778,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "alerts": 0,
+        "rows": 157033
+      },
+      "candidates": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        null
+      ]
+    },
+    "behaviour": {
+      "threshold": null,
+      "validation": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 156255,
+        "fn": 778,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "alerts": 0,
+        "rows": 157033
+      },
+      "candidates": [
+        53.943230135425615,
+        257.0715039615985,
+        439.50191665109077,
+        null
+      ]
+    },
+    "combined": {
+      "threshold": 1,
+      "validation": {
+        "tp": 155,
+        "fp": 1249,
+        "tn": 155006,
+        "fn": 623,
+        "precision": 0.1103988603988604,
+        "recall": 0.19922879177377892,
+        "f1": 0.14207149404216315,
+        "false_positive_rate": 0.007993344212985184,
+        "alerts": 1404,
+        "rows": 157033
+      },
+      "signals": [
+        "amount",
+        "prior_24h_count",
+        "amount_to_prior_avg"
+      ]
+    }
+  },
+  "existing_simulator_flag_validation": {
+    "tp": 2,
+    "fp": 0,
+    "tn": 156255,
+    "fn": 776,
+    "precision": 1.0,
+    "recall": 0.002570694087403599,
+    "f1": 0.005128205128205128,
+    "false_positive_rate": 0.0,
+    "alerts": 2,
+    "rows": 157033
+  },
+  "limitations": [
+    "The review cap is an illustrative project assumption, not an industry benchmark.",
+    "Validation labels select thresholds. Final reported performance must use the untouched test steps.",
+    "PaySim labels occur only in CASH_OUT and TRANSFER, so type was excluded as a rule signal.",
+    "Post-transaction balances were excluded because balance fields are inconsistent."
+  ]
+}

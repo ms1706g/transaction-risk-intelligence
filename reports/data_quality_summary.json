@@ -1,0 +1,60 @@
+{
+  "source_file": "PS_20174392719_1491204439457_log.csv",
+  "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "counts": {
+    "rows": 6362620,
+    "invalid": 0,
+    "valid": 6362620,
+    "fraud": 8213,
+    "origin_balance_mismatches": 3779503,
+    "destination_checked": 2770409,
+    "destination_balance_mismatches": 628237,
+    "exact_duplicate_rows": 0
+  },
+  "empty_raw_fields": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "valid_type_counts": {
+    "CASH_IN": 1399284,
+    "CASH_OUT": 2237500,
+    "DEBIT": 41432,
+    "PAYMENT": 2151495,
+    "TRANSFER": 532909
+  },
+  "valid_fraud_by_type": {
+    "CASH_OUT": 4116,
+    "TRANSFER": 4097
+  },
+  "valid_step_min": 1,
+  "valid_step_max": 743,
+  "notes": [
+    "Counts by type and fraud refer to structurally valid rows.",
+    "Exact duplicates are counted on parsed raw strings and retained.",
+    "Balance checks are diagnostics with absolute tolerance 0.01; rows are retained.",
+    "Destination check covers TRANSFER and CASH_OUT only.",
+    "Numeric types are validated by parsing; cleaned CSV retains normalized text."
+  ]
+}

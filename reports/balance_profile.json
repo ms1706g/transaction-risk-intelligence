@@ -1,0 +1,57 @@
+{
+  "CASH_IN": {
+    "rows": 1399284,
+    "origin_both_zero": 0,
+    "zero_amount": 0,
+    "origin_plus_mismatch": 101096,
+    "origin_plus_mismatch_nonzero_origin": 101096,
+    "origin_minus_mismatch": 1399284,
+    "origin_minus_mismatch_nonzero_origin": 1399284,
+    "destination_both_zero": 160005,
+    "destination_plus_mismatch": 1399284
+  },
+  "CASH_OUT": {
+    "rows": 2237500,
+    "origin_both_zero": 1025799,
+    "zero_amount": 16,
+    "origin_plus_mismatch": 2237483,
+    "origin_plus_mismatch_nonzero_origin": 1211701,
+    "origin_minus_mismatch": 1991269,
+    "origin_minus_mismatch_nonzero_origin": 965487,
+    "destination_both_zero": 1608,
+    "destination_plus_mismatch": 507426
+  },
+  "DEBIT": {
+    "rows": 41432,
+    "origin_both_zero": 6158,
+    "zero_amount": 0,
+    "origin_plus_mismatch": 41432,
+    "origin_plus_mismatch_nonzero_origin": 35274,
+    "origin_minus_mismatch": 12462,
+    "origin_minus_mismatch_nonzero_origin": 6304,
+    "destination_both_zero": 0,
+    "destination_plus_mismatch": 9631
+  },
+  "PAYMENT": {
+    "rows": 2151495,
+    "origin_both_zero": 774245,
+    "zero_amount": 0,
+    "origin_plus_mismatch": 2151495,
+    "origin_plus_mismatch_nonzero_origin": 1377250,
+    "origin_minus_mismatch": 1165894,
+    "origin_minus_mismatch_nonzero_origin": 391649,
+    "destination_both_zero": 2151495,
+    "destination_plus_mismatch": 2151495
+  },
+  "TRANSFER": {
+    "rows": 532909,
+    "origin_both_zero": 282783,
+    "zero_amount": 0,
+    "origin_plus_mismatch": 532909,
+    "origin_plus_mismatch_nonzero_origin": 250126,
+    "origin_minus_mismatch": 508782,
+    "origin_minus_mismatch_nonzero_origin": 225999,
+    "destination_both_zero": 4174,
+    "destination_plus_mismatch": 120811
+  }
+}

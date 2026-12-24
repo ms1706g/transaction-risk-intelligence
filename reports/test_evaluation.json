@@ -1,0 +1,130 @@
+{
+  "source": "D:\\TransactionRiskIntelligence-Spark\\parquet",
+  "thresholds": "reports\\risk_thresholds.json",
+  "split": {
+    "training_steps": [
+      1,
+      520
+    ],
+    "validation_steps": [
+      521,
+      594
+    ],
+    "test_steps": [
+      595,
+      null
+    ],
+    "test_rows": 123580,
+    "test_labels_used_for_threshold_selection": false
+  },
+  "frozen_validation_budget_rate": 0.01,
+  "frozen_threshold_test_metrics": {
+    "amount": {
+      "tp": 401,
+      "fp": 726,
+      "tn": 121200,
+      "fn": 1253,
+      "precision": 0.35581188997338065,
+      "recall": 0.24244256348246676,
+      "f1": 0.2883854728514923,
+      "false_positive_rate": 0.005954431376408642,
+      "alerts": 1127,
+      "rows": 123580
+    },
+    "frequency": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 121926,
+      "fn": 1654,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "alerts": 0,
+      "rows": 123580
+    },
+    "behaviour": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 121926,
+      "fn": 1654,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "alerts": 0,
+      "rows": 123580
+    },
+    "combined": {
+      "tp": 401,
+      "fp": 726,
+      "tn": 121200,
+      "fn": 1253,
+      "precision": 0.35581188997338065,
+      "recall": 0.24244256348246676,
+      "f1": 0.2883854728514923,
+      "false_positive_rate": 0.005954431376408642,
+      "alerts": 1127,
+      "rows": 123580
+    },
+    "existing_simulator_flag": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 121926,
+      "fn": 1646,
+      "precision": 1.0,
+      "recall": 0.0048367593712212815,
+      "f1": 0.009626955475330925,
+      "false_positive_rate": 0.0,
+      "alerts": 8,
+      "rows": 123580
+    }
+  },
+  "review_cap_sensitivity": [
+    {
+      "validation_budget_rate": 0.005,
+      "source": "training and validation only",
+      "thresholds": {
+        "amount": 2436042.91,
+        "frequency": null,
+        "behaviour": null,
+        "combined": 1
+      }
+    },
+    {
+      "validation_budget_rate": 0.01,
+      "source": "frozen Milestone 5 thresholds",
+      "thresholds": {
+        "amount": 1620119.14,
+        "frequency": null,
+        "behaviour": null,
+        "combined": 1
+      }
+    },
+    {
+      "validation_budget_rate": 0.02,
+      "source": "training and validation only",
+      "thresholds": {
+        "amount": 1620119.14,
+        "frequency": null,
+        "behaviour": null,
+        "combined": 1
+      }
+    },
+    {
+      "validation_budget_rate": 0.05,
+      "source": "training and validation only",
+      "thresholds": {
+        "amount": 1620119.14,
+        "frequency": null,
+        "behaviour": null,
+        "combined": 1
+      }
+    }
+  ],
+  "interpretation": [
+    "Thresholds are selected using training and validation labels only.",
+    "The test slice is evaluated after all candidate threshold sets are frozen.",
+    "Review-cap scenarios are project assumptions, not operational capacity claims."
+  ]
+}

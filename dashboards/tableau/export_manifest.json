@@ -1,0 +1,54 @@
+{
+  "row_level_identifiers_included": false,
+  "tables": {
+    "transaction_type.csv": "dashboards\\tableau\\data\\transaction_type.csv",
+    "amount_bands.csv": "dashboards\\tableau\\data\\amount_bands.csv",
+    "prior_activity.csv": "dashboards\\tableau\\data\\prior_activity.csv",
+    "amount_percentile.csv": "dashboards\\tableau\\data\\amount_percentile.csv",
+    "balance_diagnostics.csv": "dashboards\\tableau\\data\\balance_diagnostics.csv",
+    "daily_trends.csv": "dashboards\\tableau\\data\\daily_trends.csv",
+    "risk_concentration.csv": "dashboards\\tableau\\data\\risk_concentration.csv",
+    "hourly_gaps.csv": "dashboards\\tableau\\data\\hourly_gaps.csv",
+    "origin_activity_bands.csv": "dashboards\\tableau\\data\\origin_activity_bands.csv",
+    "strategy_test.csv": "dashboards\\tableau\\data\\strategy_test.csv",
+    "review_cap_sensitivity.csv": "dashboards\\tableau\\data\\review_cap_sensitivity.csv",
+    "type_risk.csv": "dashboards\\tableau\\data\\type_risk.csv",
+    "executive_kpis.csv": "dashboards\\tableau\\data\\executive_kpis.csv"
+  },
+  "source_counts": {
+    "max_step": null,
+    "buckets": 16,
+    "by_type": [
+      {
+        "type": "CASH_IN",
+        "transactions": 1399284,
+        "fraud_labels": 0,
+        "with_prior_24h": 252
+      },
+      {
+        "type": "CASH_OUT",
+        "transactions": 2237500,
+        "fraud_labels": 4116,
+        "with_prior_24h": 390
+      },
+      {
+        "type": "DEBIT",
+        "transactions": 41432,
+        "fraud_labels": 0,
+        "with_prior_24h": 13
+      },
+      {
+        "type": "PAYMENT",
+        "transactions": 2151495,
+        "fraud_labels": 0,
+        "with_prior_24h": 358
+      },
+      {
+        "type": "TRANSFER",
+        "transactions": 532909,
+        "fraud_labels": 4097,
+        "with_prior_24h": 92
+      }
+    ]
+  }
+}

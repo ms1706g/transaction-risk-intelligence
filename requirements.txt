@@ -1,0 +1,6 @@
+pandas==2.2.2
+kagglehub==1.0.2
+pytest>=8,<9
+pyspark==4.0.1
+pyarrow>=15,<25
+sqlglot==28.10.1

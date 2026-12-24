@@ -1,0 +1,6 @@
+transaction_type,transactions,origin_mismatches,destination_checked,destination_mismatches
+CASH_IN,1399284,101096,0,0
+CASH_OUT,2237500,1991269,2237500,507426
+DEBIT,41432,12462,0,0
+PAYMENT,2151495,1165894,0,0
+TRANSFER,532909,508782,532909,120811

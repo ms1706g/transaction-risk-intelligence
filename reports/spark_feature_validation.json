@@ -1,0 +1,7 @@
+{
+  "parts": 16,
+  "sample_origins_per_part": 100,
+  "parquet_rows": 6362620,
+  "origins_checked": 1600,
+  "transactions_checked": 3202
+}

@@ -1,0 +1,36 @@
+{
+  "max_step": null,
+  "buckets": 16,
+  "by_type": [
+    {
+      "type": "CASH_IN",
+      "transactions": 1399284,
+      "fraud_labels": 0,
+      "with_prior_24h": 252
+    },
+    {
+      "type": "CASH_OUT",
+      "transactions": 2237500,
+      "fraud_labels": 4116,
+      "with_prior_24h": 390
+    },
+    {
+      "type": "DEBIT",
+      "transactions": 41432,
+      "fraud_labels": 0,
+      "with_prior_24h": 13
+    },
+    {
+      "type": "PAYMENT",
+      "transactions": 2151495,
+      "fraud_labels": 0,
+      "with_prior_24h": 358
+    },
+    {
+      "type": "TRANSFER",
+      "transactions": 532909,
+      "fraud_labels": 4097,
+      "with_prior_24h": 92
+    }
+  ]
+}
